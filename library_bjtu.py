@@ -8,11 +8,11 @@ import re
 
 import official
 
-CAMPUSES = {"main": "主校区", "east": "东校区", "weihai": "威海校区"}
+CAMPUSES = {"main": "主校区", "east": "东校区", "weihai": "威海校区", "tangshan": "唐山研究院", "xiongan": "雄安建设信息"}
 GUIDES = json.loads(Path(__file__).with_name("guides.json").read_text(encoding="utf8"))
 ROWS = [(key, g["scope"], g["terms"], g["summary"]) for key, g in GUIDES.items()]
 # The topic dictionary is small. Index literal phrases by service area.
-SCOPE = {"all": set(CAMPUSES), "both": {"main", "east"}}
+SCOPE = {"all": {"main", "east", "weihai"}, "both": {"main", "east"}}
 COLLECTIONS = {
     campus: {key: phrases.split("|") for key, area, phrases, _ in ROWS
              if campus in SCOPE.get(area, {area})}
@@ -61,8 +61,11 @@ def matches(body, guide):
 
 
 def source(key):
+    guide = GUIDES[key]
+    if "notice" in guide:
+        return dict(title=guide["title"], url=guide["url"], checked=guide["reviewed_on"])
     title, uid = official.PAGES[key[0]]
-    return dict(title=title, url=official.BASE + uid, checked=GUIDES[key]["reviewed_on"])
+    return dict(title=title, url=official.BASE + uid, checked=guide["reviewed_on"])
 
 
 def missing(reason, status="no_result", **fields):
@@ -76,13 +79,34 @@ def answer(question, campus, semantic=None):
     q = re.sub(r"\s+", "", question)
     if re.search(r"密码|验证码|身份证|学号|手机号|账号|@|\d{6}|https?://|我的借阅记录", q, re.I):
         return missing("请移除身份信息，只询问公共服务规则。")
-    if re.search(r"第四|第4|雄安|唐山|南馆|北馆|西校区|南校区|北校区|沙河|虚构|测试馆", q):
+    if re.search(r"第四|第4|南馆|北馆|西校区|南校区|北校区|沙河|虚构|测试馆", q):
         return missing("借还指南仅列主校区、东校区和威海校区。")
     named = [c for c, alias in (("main", "主校区|主区馆|主馆"), ("east", "东校区|东区|东馆"),
-                                ("weihai", "威海")) if re.search(alias, q)]
+                                ("weihai", "威海"), ("tangshan", "唐山"), ("xiongan", "雄安")) if re.search(alias, q)]
     if (named and campus not in named) or (len(named) > 1 and (
-            "weihai" in named or not re.search("通借|通还|跨馆|跨校区", q))):
+            set(named) - {"main", "east"} or not re.search("通借|通还|跨馆|跨校区", q))):
         return missing("请切换到问题对应的校区。")
+    if campus in ("weihai", "tangshan", "xiongan"):
+        if re.search("实时|当前余|余座|空座|空位|入馆人|现在|今天|明天|剩余座|借期|续借|逾期|罚款|借几天|通借|通还|跨馆|跨校区|预约成功|借阅记录", q):
+            return missing("该校区没有已核实的实时数据、个人业务或相应最新细则。", source_url=GUIDES[{"weihai":"W16", "tangshan":"T05", "xiongan":"X01"}[campus]]["url"], title="该校区公开入口或通知")
+        if campus == "weihai" and re.search("节假日|假期|寒假|暑假|春节|国庆",q):
+            return missing("假期时段未核实，以威海最新公告为准。",source_url="https://lib.wh.bjtu.edu.cn/zxxx/gg/index.htm",title="威海公告")
+        if campus == "xiongan" and re.search("开放|开馆|借|预约|座位|自习|几点|启用|入馆|对外|开学|迎新",q):
+            key="X03"
+        else:
+            hits={key:max((phrase for phrase in phrases if phrase in q), key=len, default="")
+                  for key, phrases in COLLECTIONS[campus].items() if "notice" in GUIDES[key]}
+            hits={k:v for k,v in hits.items() if v}
+            key=choose_topic(q,hits) if hits else None
+        if key:
+            guide=GUIDES[key]
+            return dict(status="ok", mode="published_guide", answer=guide["summary"], refs={key:guide["summary"]},
+                checked_at=None, fetched_at=None, reviewed_on=guide["reviewed_on"], campus=campus,
+                retrieval="phrase_tfidf", topic=key, source_url=guide["url"], title=guide["title"],
+                keywords=[guide["terms"].split("|")[0]], evidence_notice=guide["notice"])
+        if campus != "weihai":
+            return missing("当前校区公开资料未覆盖该问题。")
+
     if re.search("空座|余座|剩座|空位|有座|差值|空余|入馆人|累计入馆|入馆量|入馆多少|可用座|有位置|有位子|座位数|多少个?座位|座位(占用|使用|情况|统计|总|还剩)|使用座位|实时座位|剩余座位|在用座位|^座位[？?]?$", q) and not re.search(
             "暂离|签到|监督|回签|违规|取消|规则|座位优先|占座|如何预约|怎么预约", q):
         if campus == "weihai" or named:
@@ -106,7 +130,10 @@ def answer(question, campus, semantic=None):
             hits[key] = phrase
     method = "phrase_tfidf"
     if not hits and semantic is not None:
-        key = semantic.propose(q, campus)
+        try:
+            key = semantic.propose(q, campus)
+        except Exception:
+            return missing("本地语义检索不可用，基础检索未命中。", "unavailable")
         if key in COLLECTIONS[campus]:
             hits = {key: COLLECTIONS[campus][key][0]}
             method = "local_bge"

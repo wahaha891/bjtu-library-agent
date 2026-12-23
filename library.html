@@ -121,7 +121,7 @@ article p{margin:7px 0}
 </main><footer><div class="wrap">WYQ · 知阅　独立项目，非北京交通大学图书馆官方网站。<br>布局参考 <a href="https://lib.bjtu.edu.cn/" target="_blank" rel="noreferrer">馆方首页 ↗</a>　服务调整以馆方最新公告为准。</div></footer>
 <button id="launch" aria-haspopup="dialog" aria-expanded="false" aria-controls="agent"><svg viewBox="0 0 30 30" fill="none" stroke="white" stroke-width="2"><rect x="3" y="7" width="24" height="18" rx="7"/><path d="M15 7V2M10 13V17M20 13V17M12 20H18"/></svg>知阅助手</button>
 <dialog id="agent" aria-labelledby="name"><div class="top line"><b id="name">知阅助手 · 独立项目</b><button id="close" aria-label="关闭">×</button></div><div class="inner">
-<nav aria-label="校区"><button data-id="main" aria-pressed="true">主校区</button><button data-id="east">东校区</button><button data-id="weihai">威海校区</button></nav>
+<nav aria-label="校区"><button data-id="main" aria-pressed="true">主校区</button><button data-id="east">东校区</button><button data-id="weihai">威海校区</button><button data-id="tangshan">唐山研究院</button><button data-id="xiongan">雄安建设</button></nav>
 <form id="askForm"><textarea id="q" required maxlength="200" rows="3" aria-label="图书馆问题" placeholder="例如，普通图书可以续借多久？"></textarea>
 <div id="examples"></div>
 <label><input id="consent" type="checkbox" required> 同意本次访问官网公开页面。问题仅在本机处理，请勿输入姓名、学号或密码。官网可见网络地址和所查栏目。</label>
@@ -135,7 +135,7 @@ article p{margin:7px 0}
 </div></dialog>
 <script>
 const $=s=>document.querySelector(s)
-const examples={main:['图书如何续借？','自习室开放时间','座位暂离多久？','还有空座吗？'],east:['东校区几点开门？','在哪里借书？','可以通借通还吗？'],weihai:['威海校区主要面向哪些人？','借还指南列出哪几个馆？']}
+const examples={main:['图书如何续借？','自习室开放时间','座位暂离多久？','还有空座吗？'],east:['东校区几点开门？','在哪里借书？','可以通借通还吗？'],weihai:['威海开放时间','黄色书标能外借吗？','空间预约','移动图书馆入口'],tangshan:['阅览室开放时间','开放对象','占座规则','开架图书能外借吗？'],xiongan:['综合图书馆建设进度','新馆规划','何时开馆？']}
 let campus='main'
 let lastTopic=null
 function clearCurrentTopic(){lastTopic=null;$('#saveGuide').disabled=true}
@@ -152,14 +152,14 @@ function selectCampus(button){
   b.type='button';b.textContent=text;b.onclick=()=>{$('#q').value=text;$('#q').focus()}
   $('#examples').append(b)
  }
- $('#tip').textContent=campus==='weihai'?'威海仅核实服务范围':'点击示例填入问题'
+ $('#tip').textContent=['weihai','tangshan','xiongan'].includes(campus)?'公开资料摘要，非实时服务':'点击示例填入问题'
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>selectCampus(b))
 selectCampus($('nav button'))
 const dialog=$('#agent')
 function openAgent(text){
  if(text!==undefined){
-  const id=text.includes('威海')?'weihai':text.includes('东校区')?'east':'main'
+  const id=text.includes('威海')?'weihai':text.includes('唐山')?'tangshan':text.includes('雄安')?'xiongan':text.includes('东校区')?'east':'main'
   selectCampus($('[data-id="'+id+'"]'))
   $('#q').value=text
  }
@@ -197,16 +197,16 @@ function metrics(d){
  $('#stamp').textContent=stamp(d)
 }
 function stamp(d){
- return [d.reviewed_on&&'资料核验日 '+d.reviewed_on,d.fetched_at&&'抓取 '+d.fetched_at,d.checked_at&&(d.status==='ok'?'核验 ':'核验尝试 ')+d.checked_at].filter(Boolean).join(' · ')
+ return [d.reviewed_on&&(d.mode==='published_guide'?'资料整理日 ':'资料核验日 ')+d.reviewed_on,d.fetched_at&&'抓取 '+d.fetched_at,d.checked_at&&(d.status==='ok'?'核验 ':'核验尝试 ')+d.checked_at].filter(Boolean).join(' · ')
 }
 function showResponse(data){
  const model=data.mode==='model_extract'
- const kind=model?'本地模型辅助摘录':data.mode==='retrieval'?'检索摘要':'官网统计'
+ const kind=model?'本地模型辅助摘录':data.mode==='retrieval'?'检索摘要':data.mode==='published_guide'?'已发布资料 · 非实时':'官网统计'
  $('#tag').textContent=data.status==='ok'?kind+' · '+data.keywords.join(' / '):data.reason
  $('#answer').textContent=data.answer
  $('#context').hidden=!model
  $('#context p').textContent=model?Object.values(data.refs)[0]:''
- $('#notice').textContent=data.model_notice||''
+ $('#notice').textContent=data.evidence_notice||data.model_notice||''
  const link=$('#source')
  link.hidden=!data.source_url
  link.removeAttribute('href')

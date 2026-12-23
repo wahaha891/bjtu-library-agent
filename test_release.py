@@ -21,7 +21,8 @@ class Release(unittest.TestCase):
     def setUp(self):
         # Use synthetic document bodies, never a saved copy of the official pages.
         fake = {k: dict(g, length=len(g["summary"]), sha256=kb.sha256(g["summary"].encode()).hexdigest())
-                for k, g in kb.GUIDES.items()}
+                for k, g in kb.GUIDES.items() if "notice" not in g}
+        fake.update({k:g for k,g in kb.GUIDES.items() if "notice" in g})
         guides = patch.object(kb, "GUIDES", fake)
         guides.start()
         self.addCleanup(guides.stop)
@@ -31,14 +32,16 @@ class Release(unittest.TestCase):
         self.addCleanup(mock.stop)
 
     def test_quotes_and_scopes(self):
-        self.assertEqual(len(kb.ROWS), 50)
+        self.assertEqual(len(kb.ROWS), 74)
         for key, area, terms, quote in kb.ROWS:
             with self.subTest(key=key):
+                if "notice" in kb.GUIDES[key]:
+                    continue
                 self.assertEqual(official.section(page(key), key[0]), quote)
                 self.assertIn(key[0], official.PAGES)
                 self.assertNotIn("北馆", quote)
                 self.assertNotIn("南馆", quote)
-        self.assertEqual(set(kb.COLLECTIONS["weihai"]), {"B01"})
+        self.assertEqual(len(kb.COLLECTIONS["weihai"]), 17)
 
     def test_queries(self):
         for campus, question, key in [
@@ -59,7 +62,7 @@ class Release(unittest.TestCase):
     def test_abstention(self):
         for campus, q in [("main", "第四馆几点开"), ("east", "主校区开放时间"),
                           ("weihai", "空座还有多少"), ("main", "我的学号123456，怎么续借"),
-                          ("weihai", "威海开放时间"), ("main", "北馆几点关门"),
+                          ("main", "北馆几点关门"),
                           ("main", "主校区实时座位数"), ("main", "火星"), ("main", "座位收费多少"),
                           ("east", "东校区自习室开放时间"), ("main", "南馆借期")]:
             self.assertEqual(kb.answer(q, campus)["answer"], official.MISSING)
@@ -99,7 +102,7 @@ class Release(unittest.TestCase):
     def test_source_integrity(self):
         for key, guide in kb.GUIDES.items():
             self.assertEqual(guide["url"], kb.source(key)["url"])
-            self.assertEqual(guide["reviewed_on"], "2026-12-23")
+            self.assertIn(guide["reviewed_on"], ("2026-12-23","2026-12-24"))
         self.read.side_effect = [page("B13").replace("30", "31")]
         self.assertEqual(kb.answer("续借", "main")["answer"], official.MISSING)
 
@@ -148,6 +151,23 @@ class Release(unittest.TestCase):
         self.assertEqual(web.query("/ask", payload, model)[1]["answer"], official.MISSING)
         self.assertEqual(web.query("/ask", {}, model)[0], 403)
         model.assert_not_called()
+
+    def test_semantic_failure_is_not_an_answer(self):
+        encoder = Mock()
+        encoder.propose.side_effect = RuntimeError()
+        data = kb.answer("抽象未知问题", "main", encoder)
+        self.assertEqual(data["answer"], official.MISSING)
+        self.assertEqual(data["status"], "unavailable")
+        self.read.assert_not_called()
+
+    def test_optional_models_do_not_block_startup(self):
+        with patch.dict("sys.modules", {"chromadb": None}), patch.object(web, "ThreadingHTTPServer") as server, \
+             patch("sys.argv", ["library_web.py", "--no-open", "--bge", "absent", "--model", "absent.gguf"]):
+            web.main()
+            instance = server.return_value.__enter__.return_value
+            instance.serve_forever.assert_called_once()
+            self.assertIsNone(instance.semantic)
+            self.assertIsNone(instance.model)
 
     def test_api(self):
         with web.ThreadingHTTPServer(("127.0.0.1", 0), web.Library) as server:
