@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: bjtu-library-agent
+    runtime: python
+    plan: free
+    numInstances: 1
+    repo: https://github.com/wahaha891/bjtu-library-agent
+    branch: main
+    autoDeployTrigger: "off"
+    buildCommand: pip install -r requirements-render.txt
+    startCommand: 'gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 45 --error-logfile - "render_app:create_app()"'
+    healthCheckPath: /healthz
