@@ -1,0 +1,452 @@
+{
+  "B01": {
+    "scope": "all",
+    "terms": "哪些馆|几所馆|多少个馆|多少馆|几个图书馆|多少个图书馆|几个分馆|哪些分馆|几个馆|几个校区|哪些校区|三馆|有几家|分馆有哪些|服务对象|哪些人|面向|哪几个馆|威海校区图书馆介绍",
+    "summary": "借还指南列出三馆。主校区和东校区服务全校师生，威海馆主要服务当地校区师生。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=a3855de97ae48311f01bd9537dd521092f7d",
+    "reviewed_on": "2026-12-23",
+    "length": 89,
+    "sha256": "91fbc0ce489360e0aaa355230a0582846cccc9da46d88b7e02db1c1b5dbe6ee6"
+  },
+  "B02": {
+    "scope": "both",
+    "terms": "通借|通还|跨馆|异地|跨校区",
+    "summary": "主、东两馆可跨馆借还。已借出或闭架的书可在线申请，取还地点可选。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=a3855de97ae48311f01bd9537dd521092f7d",
+    "reviewed_on": "2026-12-23",
+    "length": 58,
+    "sha256": "685f3e665b951558688ca7eb0189b7cf40e8ef519c78086adf93ae0982dd1d63"
+  },
+  "B03": {
+    "scope": "both",
+    "terms": "借还电话|联系方式|咨询电话|邮箱|借书电话",
+    "summary": "借还咨询可拨主校区 010-51683474 或东校区 010-51686967，邮箱为 tsgltb@bjtu.edu.cn。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=a3855de97ae48311f01bd9537dd521092f7d",
+    "reviewed_on": "2026-12-23",
+    "length": 85,
+    "sha256": "9fc68670237b77df558ff255ea2b4937c0821a3f1c8f29ad9b02285807a0b3e0"
+  },
+  "B04": {
+    "scope": "both",
+    "terms": "新生培训|本科生开通|入馆培训|闯关|本科新生",
+    "summary": "新生需通过学习平台的闯关考核后才能开通借书权限。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=a3855de97ae48311f01bd9537dd521092f7d",
+    "reviewed_on": "2026-12-23",
+    "length": 16,
+    "sha256": "a5ca4bedc6998d34b0361a7c315198deb274bb3954c51bb755e3f404ab004ffb"
+  },
+  "B05": {
+    "scope": "both",
+    "terms": "研究生开通|研究生借书权限|硕士开通|博士开通",
+    "summary": "统招硕士生和博士生开通借书权限无需单独申请。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=a3855de97ae48311f01bd9537dd521092f7d",
+    "reviewed_on": "2026-12-23",
+    "length": 27,
+    "sha256": "4fc354e2661484aa4a419a013c03be999c41235c8fbe5ffa3cb58da2f8aa22a3"
+  },
+  "B06": {
+    "scope": "both",
+    "terms": "教职工开通|博士后开通",
+    "summary": "新入职教职工和博士后可在教职工迎新系统开通借阅。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=a3855de97ae48311f01bd9537dd521092f7d",
+    "reviewed_on": "2026-12-23",
+    "length": 69,
+    "sha256": "104ea5246752c3ad9ec36a8080be998c7ee5708e1a53b7bf0d4b4e581867b82e"
+  },
+  "B07": {
+    "scope": "both",
+    "terms": "借期|借多久|借几天|借多少天|借阅期限|借几本|借多少本|借阅多久|借阅几天|借阅多少天|借书可以借多久|借书期限|借阅上限|借书册数|借阅权限|借多少册|借阅时长|借多长时间",
+    "summary": "普通借期和续借期均为 30 天。权限表未限制借书册数、续借次数或预约册数。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=a3855de97ae48311f01bd9537dd521092f7d",
+    "reviewed_on": "2026-12-23",
+    "length": 121,
+    "sha256": "25b44590c736877fe0ba1f4f45c16d5bd39451c7a7d43abfbd82db6c785b7b4c"
+  },
+  "B08": {
+    "scope": "both",
+    "terms": "怎么借书|借书要带|借书的地方|借书位置|借书地点|在哪借|哪里借|借书在哪|借书流程|如何借书|借书需要",
+    "summary": "带本人一卡通到主馆三楼或东馆二楼，可用自助机或到柜台借书。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=a3855de97ae48311f01bd9537dd521092f7d",
+    "reviewed_on": "2026-12-23",
+    "length": 48,
+    "sha256": "234bda3bd5287d99a556a2456c502229c22d90116a10126f3bdd04a0f45f2fee"
+  },
+  "B09": {
+    "scope": "both",
+    "terms": "仅供阅览|哪些书不能外借|不能外借",
+    "summary": "标注为仅供阅览的文献通常不能借出，如学位论文、工具书或古籍。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=a3855de97ae48311f01bd9537dd521092f7d",
+    "reviewed_on": "2026-12-23",
+    "length": 52,
+    "sha256": "b0a533b9201ccae221413b8d422c3d4c4e370288b4cae42450ee1e60b0c39944"
+  },
+  "B10": {
+    "scope": "both",
+    "terms": "冻结|欠款|无法借书|不能借书",
+    "summary": "账户冻结、有逾期未还书或累计欠款超过 5 元时，借书、续借和预约会受限。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=a3855de97ae48311f01bd9537dd521092f7d",
+    "reviewed_on": "2026-12-23",
+    "length": 41,
+    "sha256": "a61fee2f44d3a9b0b85049e6f62a37cfbd430d8b068781d516408fcaded082e5"
+  },
+  "B11": {
+    "scope": "both",
+    "terms": "委托|预约图书|预约书|图书预约|预约借书",
+    "summary": "对已借出的书使用预约功能，闭架藏书则选择委托。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=a3855de97ae48311f01bd9537dd521092f7d",
+    "reviewed_on": "2026-12-23",
+    "length": 151,
+    "sha256": "28f4941df80e2a0298d912431611f184597152531c65a8249eeb566bd7fbc28c"
+  },
+  "B12": {
+    "scope": "both",
+    "terms": "取书|保留几天|保留多久|预约保留",
+    "summary": "取书可选主馆三楼办证处或东馆二楼借还处。留意邮件，预约书通常保留 7 天，寒暑假除外。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=a3855de97ae48311f01bd9537dd521092f7d",
+    "reviewed_on": "2026-12-23",
+    "length": 152,
+    "sha256": "d153781ec87c78d91808fc6a95c2dc56acd81cb314ed04895aed3f57017a7b28"
+  },
+  "B13": {
+    "scope": "both",
+    "terms": "续借",
+    "summary": "通过“我的图书馆”或馆内自助机可多次续借，每次从操作日算 30 天。逾期或已被预约时不能续借，以系统日期为准。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=a3855de97ae48311f01bd9537dd521092f7d",
+    "reviewed_on": "2026-12-23",
+    "length": 101,
+    "sha256": "8e6b398d73e5b937c78165af620aec994ae89e9498263d2fad71e49f422aeed7"
+  },
+  "B14": {
+    "scope": "both",
+    "terms": "自助续借|机器续借",
+    "summary": "在自助机选择续借并刷一卡通，勾选单本或全部，确认成功后结束操作。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=a3855de97ae48311f01bd9537dd521092f7d",
+    "reviewed_on": "2026-12-23",
+    "length": 97,
+    "sha256": "b4ae9e53e18c2e4e68b6a194dfb84a3cb94112368b29ff67befea4397cfcaea4"
+  },
+  "B15": {
+    "scope": "both",
+    "terms": "还书|归还|还到哪里|自助还",
+    "summary": "主馆三楼和东馆二楼可自助或人工还书。主馆外北侧另有全天还书机。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=a3855de97ae48311f01bd9537dd521092f7d",
+    "reviewed_on": "2026-12-23",
+    "length": 136,
+    "sha256": "3a2493a9ee2ce278ee66cdc06c83fcf7a178f5477cf40321f2eff40470008f29"
+  },
+  "B16": {
+    "scope": "both",
+    "terms": "被预约的书怎么还|预约图书归还",
+    "summary": "已被预约的书须交给主馆三楼或东馆二楼工作人员归还。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=a3855de97ae48311f01bd9537dd521092f7d",
+    "reviewed_on": "2026-12-23",
+    "length": 43,
+    "sha256": "4c256ecc10807025b4b84efa957605f468e6ac3d803598769e7de96740afb4d9"
+  },
+  "B17": {
+    "scope": "both",
+    "terms": "催还|到期提醒|还书提醒",
+    "summary": "到期前一周发邮件提醒。逾期后的前三天每天提醒，之后每周提醒。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=a3855de97ae48311f01bd9537dd521092f7d",
+    "reviewed_on": "2026-12-23",
+    "length": 82,
+    "sha256": "276b192317aa58e65e6fae925ba61f894527e6f91e441d9813b0be1833c87190"
+  },
+  "B18": {
+    "scope": "both",
+    "terms": "逾期|滞纳金|超期|罚款",
+    "summary": "普通借阅逾期按每天每册 0.10 元计，馆际互借另按提供馆规定。主馆三楼办证处可刷一卡通缴费。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=a3855de97ae48311f01bd9537dd521092f7d",
+    "reviewed_on": "2026-12-23",
+    "length": 128,
+    "sha256": "36cf171ecb17b5343ff01c529932c687f305a736062be8d916863f7719fc7a95"
+  },
+  "B19": {
+    "scope": "both",
+    "terms": "丢书|赔书|遗失图书|书丢|图书遗失|损坏",
+    "summary": "遗失或污损图书请到主馆三楼办证处按赔偿规定处理，馆际互借适用对方规则。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=a3855de97ae48311f01bd9537dd521092f7d",
+    "reviewed_on": "2026-12-23",
+    "length": 138,
+    "sha256": "d610d4f5b013b5eca401d3baf2631978c5d2460feecb156db6eb7b1d2c191f1d"
+  },
+  "H01": {
+    "scope": "main",
+    "terms": "自习室|开馆|闭馆|开放时间|几点开|几点关|开门|关门",
+    "summary": "主校区二层、五层自习室每天 06:00–24:00 开放，期末考试期间延长至次日 01:00。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=5f151ceb2ae49311f0289d7041778434a801",
+    "reviewed_on": "2026-12-23",
+    "length": 57,
+    "sha256": "c4e261903998a29b723a51f6ba9cc1a4f017fb420e0576b9bac35c653327a79c"
+  },
+  "H02": {
+    "scope": "east",
+    "terms": "开馆|闭馆|开放时间|几点开|几点关|开门|关门|电话|开放时段",
+    "summary": "东校区分馆每日 08:00–22:00 开放，咨询电话 51686967。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=5f151ceb2ae49311f0289d7041778434a801",
+    "reviewed_on": "2026-12-23",
+    "length": 35,
+    "sha256": "f93e02037b5a7a1c5f86dbccd92f8e639938154a0cf2bd080c87e9cb138835cd"
+  },
+  "H03": {
+    "scope": "main",
+    "terms": "第一阅览室|第二阅览室|阅览室开放|外借库",
+    "summary": "主馆二楼第一阅览室、三楼外借库及四楼第二阅览室均为每天 08:00–22:00 开放。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=5f151ceb2ae49311f0289d7041778434a801",
+    "reviewed_on": "2026-12-23",
+    "length": 113,
+    "sha256": "999c9d9467c70b6b33fd5413c5d918130a5120055a29108aea4eb61b91f66520"
+  },
+  "H04": {
+    "scope": "main",
+    "terms": "信息服务部",
+    "summary": "主馆 106 室提供信息服务，周一至周五 08:00–12:00、14:00–17:30 办公。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=5f151ceb2ae49311f0289d7041778434a801",
+    "reviewed_on": "2026-12-23",
+    "length": 51,
+    "sha256": "b8af6a7a80adb8153d19803de39d2b42a638957a697ca99dfa5cf002b81fd201"
+  },
+  "H05": {
+    "scope": "main",
+    "terms": "办证处|办证时间",
+    "summary": "主馆三楼办证处周一至周五 08:00–12:00、14:00–17:30 办公，电话 51683474。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=5f151ceb2ae49311f0289d7041778434a801",
+    "reviewed_on": "2026-12-23",
+    "length": 47,
+    "sha256": "421fce6832146b83fad0966fe5d92843bf0a73f15bb9bc4c12381f1be2c79406"
+  },
+  "H06": {
+    "scope": "main",
+    "terms": "特藏文献阅览室",
+    "summary": "主馆六楼特藏阅览室周一至周五 08:00–12:00、14:00–17:30 开放。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=5f151ceb2ae49311f0289d7041778434a801",
+    "reviewed_on": "2026-12-23",
+    "length": 51,
+    "sha256": "530de984f7d0aa34ceff29656484d7fc81fbb794249d2413c5ac8ebd6eeee9b2"
+  },
+  "H07": {
+    "scope": "main",
+    "terms": "密集书库|特藏文献闭架库",
+    "summary": "密集书库及特藏闭架库不开放入内。特殊需求分别联系 51683472、51684604。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=5f151ceb2ae49311f0289d7041778434a801",
+    "reviewed_on": "2026-12-23",
+    "length": 152,
+    "sha256": "8d7aa03993148872f899e27a47ab2ecd90e1eae2a913c45d75d77e5ced314263"
+  },
+  "S01": {
+    "scope": "main",
+    "terms": "座位签到|签到|违规|黑名单|回签|座位预约规则|选座规则",
+    "summary": "签到以系统提示为准。未按时签到或被监督后 15 分钟内未回签会记违规。15 天内达 3 次将暂停选座 7 天。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=f82c5ad35ae48111f0189422b50859365eec",
+    "reviewed_on": "2026-12-23",
+    "length": 113,
+    "sha256": "4f7b80517a908dfe52926c51322f2ec57c91168773bb9fd307aa4f12f18fb913"
+  },
+  "S02": {
+    "scope": "main",
+    "terms": "取消预约座位|取消选座|取消座位|取消预订",
+    "summary": "无法赴约请取消。主动取消一天达 3 次或一周达 10 次后，取消功能会被停用。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=f82c5ad35ae48111f0189422b50859365eec",
+    "reviewed_on": "2026-12-23",
+    "length": 62,
+    "sha256": "28ddcd9e1a6d90e344e976b609a8a58fcffa30511042d351ae0cb7eda02a7a19"
+  },
+  "S03": {
+    "scope": "main",
+    "terms": "暂离|临时离开",
+    "summary": "离座时点击暂离。11:00–13:00 或 17:00–19:00 开始可暂离 120 分钟，其余时段为 30 分钟。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=f82c5ad35ae48111f0189422b50859365eec",
+    "reviewed_on": "2026-12-23",
+    "length": 126,
+    "sha256": "f7f78d39826457f3dfd687960ecdc5847897aa66a08217ec3c9412e05e44e83c"
+  },
+  "S04": {
+    "scope": "main",
+    "terms": "监督|占座",
+    "summary": "系统显示占用但现场无人时可按监督流程反馈。对方 15 分钟内未回签，座位会释放并记录违规。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=f82c5ad35ae48111f0189422b50859365eec",
+    "reviewed_on": "2026-12-23",
+    "length": 108,
+    "sha256": "0c7cd884c14f666bb3c138cdd9ebb75caa0fad2f150d2f0c5bbe3340e77d8eaf"
+  },
+  "S05": {
+    "scope": "main",
+    "terms": "座位优先|清理物品",
+    "summary": "选座者优先使用所选座位。自习室每日清扫，离馆时请带走个人物品。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=f82c5ad35ae48111f0189422b50859365eec",
+    "reviewed_on": "2026-12-23",
+    "length": 91,
+    "sha256": "344aa2654984578c21f45fb7e9e082dbe63ab11bf07338f628ea91f441f66504"
+  },
+  "R01": {
+    "scope": "main",
+    "terms": "阅览范围|阅览室馆藏",
+    "summary": "主馆阅览室有中文图书、期刊、报纸和工具书等，主要分布在二楼、四楼和密集书库。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=b1ea0ee75ae48111f02a1fd7ebb14f289955",
+    "reviewed_on": "2026-12-23",
+    "length": 147,
+    "sha256": "b7735a7650c62260fa5c2e525684117030be8e887cf68164dc735dbbdf87a07e"
+  },
+  "R02": {
+    "scope": "main",
+    "terms": "短借|短期外借|短期借阅",
+    "summary": "短借每次最多 5 册，须还到原阅览室。中文书和中外现刊限 6 小时，夜间闭馆时段不计。中外过刊限一周。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=b1ea0ee75ae48111f02a1fd7ebb14f289955",
+    "reviewed_on": "2026-12-23",
+    "length": 167,
+    "sha256": "cffee7b429068f736ed60c748007bb3e613a4b211d3f68ef1152df0782dc0c69"
+  },
+  "R03": {
+    "scope": "main",
+    "terms": "短借逾期|短期外借逾期",
+    "summary": "短借超时每册收 1 元，中文书和中外现刊按小时计，中外过刊按天计。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=b1ea0ee75ae48111f02a1fd7ebb14f289955",
+    "reviewed_on": "2026-12-23",
+    "length": 60,
+    "sha256": "59e54597eb5dfaf1faf394137e56ce4925a689c8c01208ac212408e12108f69a"
+  },
+  "R04": {
+    "scope": "main",
+    "terms": "短借预约|短期外借申请",
+    "summary": "短借手续须到阅览室现场办理，无法线上预约。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=b1ea0ee75ae48111f02a1fd7ebb14f289955",
+    "reviewed_on": "2026-12-23",
+    "length": 32,
+    "sha256": "62a12ef3dd096f194ce45f22ef75239694ff906ed71803e6be060b47d609060d"
+  },
+  "R05": {
+    "scope": "main",
+    "terms": "检索用机|检索电脑",
+    "summary": "阅览室检索机限用于查询书刊和数据库。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=b1ea0ee75ae48111f02a1fd7ebb14f289955",
+    "reviewed_on": "2026-12-23",
+    "length": 29,
+    "sha256": "df9b79c818917b55d1f731a92feb1ffacb8f1115e03c9b70d900c551ec6343dc"
+  },
+  "C01": {
+    "scope": "both",
+    "terms": "借书证丢失|阅览证丢失|借书证挂失",
+    "summary": "遗失图书馆发的借书证或阅览证，请尽快带身份证或学生证到主馆三楼办证处挂失。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=ad4d2e352ae48111f02a1fd0e9f923bbf745",
+    "reviewed_on": "2026-12-23",
+    "length": 52,
+    "sha256": "55e6533879d26fe73d588fee7c96b65648d7e413a9c1597760cf1f7d3d7f2c7c"
+  },
+  "C02": {
+    "scope": "both",
+    "terms": "离校|毕业手续|注销",
+    "summary": "离校前要还清各馆文献并处理违章，研究生还要交电子论文。持一卡通或离校手续单办理，毕业季以当年通知为准。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=ad4d2e352ae48111f02a1fd0e9f923bbf745",
+    "reviewed_on": "2026-12-23",
+    "length": 188,
+    "sha256": "f1dcb6af42cfbf807d04f658fe6ac98dcec6a91dd53c8d5fac9b099d2c3e86aa"
+  },
+  "C03": {
+    "scope": "both",
+    "terms": "一卡通丢失|一卡通挂失",
+    "summary": "校园卡遗失请按学校网信办、信息中心的一卡通流程挂失。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=ad4d2e352ae48111f02a1fd0e9f923bbf745",
+    "reviewed_on": "2026-12-23",
+    "length": 95,
+    "sha256": "f406b20234d8f93a2b2d464cbf1194bd1eed5647ea6149d1cba2188c3bc10f2b"
+  },
+  "C04": {
+    "scope": "both",
+    "terms": "访问学者|进修生|双培生",
+    "summary": "访问学者、双培生和部分进修人员需先与馆方签订办证及离校协议，再开通借阅。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=ad4d2e352ae48111f02a1fd0e9f923bbf745",
+    "reviewed_on": "2026-12-23",
+    "length": 137,
+    "sha256": "3798179e0a80cbd3f536a57cf0bbee10fabd1c9efb9c479984e4fcaeea42d072"
+  },
+  "H08": {
+    "scope": "main",
+    "terms": "科技查新|查新室",
+    "summary": "科技查新在主馆 107 室，周一至周五 08:00–12:00、14:00–17:30 办公。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=5f151ceb2ae49311f0289d7041778434a801",
+    "reviewed_on": "2026-12-23",
+    "length": 51,
+    "sha256": "63d896af6415eb2c64ac7be0bbc223f14f7b43ddfeba54f0149a038af0c4c33f"
+  },
+  "H09": {
+    "scope": "main",
+    "terms": "专利服务",
+    "summary": "主馆 109 室和 108 室提供专利服务，周一至周五 08:00–12:00、14:00–17:30 办公。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=5f151ceb2ae49311f0289d7041778434a801",
+    "reviewed_on": "2026-12-23",
+    "length": 105,
+    "sha256": "42b02ffa4b0883bd12058bd5a6abde2eabdd3f62a3e9dd236e15025189029159"
+  },
+  "H10": {
+    "scope": "main",
+    "terms": "查收查引",
+    "summary": "查收查引请到主馆 128 室，周一至周五 08:00–12:00、14:00–17:30 办公。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=5f151ceb2ae49311f0289d7041778434a801",
+    "reviewed_on": "2026-12-23",
+    "length": 51,
+    "sha256": "3081b2842fdd416a68a20a45927bbd19c5ed135b7e8be953caf0561ed0551dc9"
+  },
+  "B20": {
+    "scope": "both",
+    "terms": "图书污损|借书前",
+    "summary": "借书前请检查破损、污迹或缺页，当场告知工作人员。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=a3855de97ae48311f01bd9537dd521092f7d",
+    "reviewed_on": "2026-12-23",
+    "length": 44,
+    "sha256": "90892aa5ebaf058e3e6d0ff294a61ad6378758b94ea6b2182cd5be499ea9ece3"
+  },
+  "B21": {
+    "scope": "both",
+    "terms": "批量续借|网上续借",
+    "summary": "在“我的借阅”里可以按册操作，也可以选择批量续借。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=a3855de97ae48311f01bd9537dd521092f7d",
+    "reviewed_on": "2026-12-23",
+    "length": 49,
+    "sha256": "92c0c033303250d45768e99d98d1eb6c01f9ab88a0fedd3cfed1dae396d18a8f"
+  },
+  "B22": {
+    "scope": "both",
+    "terms": "逾期费|逾期费用",
+    "summary": "普通图书每册每天逾期费为 0.10 元，欠费不超过 5 元本身不影响借书。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=a3855de97ae48311f01bd9537dd521092f7d",
+    "reviewed_on": "2026-12-23",
+    "length": 40,
+    "sha256": "2f83f05ce277a7c0de506ed3595a58a809a424d73577d10bb4acb86663f0f4f4"
+  },
+  "B23": {
+    "scope": "both",
+    "terms": "滞纳金在哪|缴滞纳金|缴纳滞纳金",
+    "summary": "逾期费用在主馆三楼办证处缴纳，仅支持刷校园一卡通。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=a3855de97ae48311f01bd9537dd521092f7d",
+    "reviewed_on": "2026-12-23",
+    "length": 32,
+    "sha256": "8a143595c4c9be8417849ceee7eb1ade420dea1723590f79345fabcf137f4414"
+  },
+  "R06": {
+    "scope": "main",
+    "terms": "代借|转借",
+    "summary": "短借须本人持一卡通或借阅证办理，不能代借、转借。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=b1ea0ee75ae48111f02a1fd7ebb14f289955",
+    "reviewed_on": "2026-12-23",
+    "length": 62,
+    "sha256": "dfc577f9f648ffb995e2bd3fc1c20f48cad7b07a4e48d6d1a0a25d72652aa842"
+  },
+  "R07": {
+    "scope": "main",
+    "terms": "缺页|圈划",
+    "summary": "拿到书刊时检查缺页、损坏或笔迹，发现问题请立即向工作人员说明。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=b1ea0ee75ae48111f02a1fd7ebb14f289955",
+    "reviewed_on": "2026-12-23",
+    "length": 84,
+    "sha256": "32bca9b0edb81a3d2cbb2c36233d2c2ef06b4aade95e062738ecdef40f5f0a39"
+  },
+  "C05": {
+    "scope": "both",
+    "terms": "邮箱设置|填写邮箱",
+    "summary": "首次登录后在个人资料里填入常用邮箱，以便接收到期和预约通知。",
+    "url": "https://lib.bjtu.edu.cn/entry/v2/sub/73cc14d61e334849f2aafc40f49e7907?typeId=ad4d2e352ae48111f02a1fd0e9f923bbf745",
+    "reviewed_on": "2026-12-23",
+    "length": 50,
+    "sha256": "f64587e15226bb7a3359e23d43effa7db41adf4aa3d3f71598f9ae98a8847cca"
+  }
+}

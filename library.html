@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>知阅 · WYQ 北京交通大学图书馆助手（非官网）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#142f53;font:15px/1.7 "Microsoft YaHei",system-ui,sans-serif}
+a{color:#064b9d;text-underline-offset:4px}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+button:hover,a:hover{color:#c2243f}
+button:disabled{opacity:.6;cursor:wait}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #efac42}
+.wrap{width:min(1100px,92%);margin:auto}
+.hero{height:clamp(510px,45.83vw,740px);position:relative;background:#709abe}
+.scene{position:absolute;width:100%;height:100%;inset:0}
+header{position:relative;background:linear-gradient(#00368e 25%,#00368ed9 60%,transparent);color:white;padding:18px 0 44px}
+header .wrap,.line,.actions,.bar,.tabs,.links{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font:600 clamp(20px,2vw,32px)/1.35 KaiTi,STKaiti,serif;letter-spacing:2px}
+.brand small{color:#e6efff;display:block;font:11px Georgia;letter-spacing:2px;margin-top:5px}
+.badge{font-size:13px;background:#fff;color:#00368e;border-radius:3px;padding:4px 10px}
+header a,header button,.links button,.links a{color:white;text-decoration:none;font-size:14px}
+header button{border:1px solid #ffffff80;border-radius:30px;padding:4px 20px}
+header :is(a,button):hover,.links :is(a,button):hover{color:#ffe4ad}
+.search{position:absolute;width:min(92%,max(55%,755px));left:50%;top:54%;transform:translate(-50%,-50%);background:#051326bf;box-shadow:0 6px 22px #132a4838;border-radius:8px;overflow:hidden;color:white}
+.tabs{background:white;color:#142743;gap:0}
+.tabs b{background:#1454ad;color:white;padding:11px 5%;white-space:nowrap}
+.tabs button{flex:1;font-size:15px;white-space:nowrap;padding:11px 0}
+.tabs [aria-pressed=true]{color:#00368e;font-weight:bold;box-shadow:inset 0 -3px #1555ae}
+.tabs button:last-child{border-radius:22px;background:linear-gradient(110deg,#efedff,#e5f5ff);color:#4847ad;margin:0 12px;padding:4px 8px}
+.inside{padding:32px 7% 25px}
+#search{display:flex;background:white;color:#253b5b;border-radius:4px;overflow:hidden}
+#search input{width:100%;min-width:0;border:0;padding:11px 20px}
+#search button{background:#b51b36;color:white;min-width:92px}
+#search button:hover{background:#97142c}
+#hint{font-size:14px;margin:18px 0 8px;color:#f3f6fb}
+.links{justify-content:start;gap:0;flex-wrap:wrap}
+.links button{padding:0 16px;border-right:1px solid #ffffff66;line-height:1.2}
+.links button:first-child{padding-left:0}
+.quick{position:relative;margin:-42px auto 30px;background:white;box-shadow:0 6px 24px #10386b1a;display:grid;grid-template-columns:repeat(7,1fr)}
+.quick button{padding:21px 0 18px}
+.quick svg{display:block;width:36px;height:36px;color:#1051aa;margin:0 auto 9px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.quick button:hover,.quick button:last-child{background:#eaf1f9}
+.columns{display:grid;grid-template-columns:1.55fr 1fr;gap:44px;margin-bottom:44px}
+h2{font-size:21px;margin:0;color:#00368e}
+.bar{border-bottom:2px solid #1555ae;padding-bottom:10px}
+small,label{font-size:13px;color:#53677e}
+.stats{display:flex;justify-content:space-between;gap:8px;padding:20px 0 12px}
+.stats strong{display:block;font:32px/1.4 Georgia;color:#00368e}
+#diff{color:#a72137}
+#stamp,#meta{display:block;overflow-wrap:anywhere}
+#status{font-size:14px}
+.primary{background:#104eaa;color:white;border-radius:4px;padding:8px 15px}
+.primary:hover{color:white;background:#00368e}
+label{display:block;margin:12px 0;cursor:pointer}
+input[type=checkbox]{accent-color:#064b9d}
+.row{display:flex;width:100%;padding:12px 0;border-bottom:1px solid #e4e9f2;text-align:left;justify-content:space-between}
+.row:after{content:'›';color:#1555ae}
+footer{background:#00368e;color:white;padding:30px 0 66px;font-size:14px}
+footer a{color:white}
+#launch{position:fixed;bottom:6%;right:2%;z-index:2;border-radius:40px;background:linear-gradient(135deg,#1471d9,#063989);box-shadow:0 5px 22px #0b295b60;color:white;padding:14px 20px;font-weight:bold;border:2px solid white}
+#launch svg{width:28px;vertical-align:middle;margin-right:7px}
+dialog{position:fixed;inset:auto 2% 5% auto;border:0;border-radius:16px;width:min(448px,96%);padding:0;max-height:90dvh;box-shadow:0 12px 70px #001c4a66;color:#183355;margin:0}
+dialog::backdrop{background:#00173330}
+.top{background:linear-gradient(120deg,#00368e,#1767c6);color:white;padding:13px 19px;font-size:17px}
+#close{color:white;font-size:24px;line-height:1}
+.inner{padding:19px}
+nav,#examples{display:flex;gap:6px;flex-wrap:wrap}
+nav button,#examples button{font-size:13px;background:#eef4fc;border-radius:4px;padding:6px 10px}
+nav [aria-pressed=true]{background:#064b9d;color:white}
+textarea{width:100%;resize:vertical;border:1px solid #bbcadc;padding:12px;margin:14px 0 6px;border-radius:7px}
+article{margin-top:16px;padding:14px;background:#f2f6fc;border-radius:8px;overflow-wrap:anywhere}
+article p{margin:7px 0}
+@media(max-width:820px){.columns{grid-template-columns:1fr;gap:24px}.quick{grid-template-columns:repeat(4,1fr);margin-top:-28px}.quick button{padding:13px 0;font-size:13px}.quick svg{width:27px;height:27px}.quick button:last-child{grid-column:span 2}.hero{height:510px}.tabs b,header .line,.brand small{display:none}.tabs button{font-size:13px}.tabs button:last-child{margin:0 6px}.inside{padding:24px 5%}.links{row-gap:12px}.links button{font-size:12px;padding:0 8px}.stats strong{font-size:23px}.badge{font-size:11px;padding:3px 5px}.brand{font-size:18px;letter-spacing:0}.search{top:52%}#search button{min-width:65px}#search input{padding:12px;font-size:14px}#launch{bottom:18px;padding:11px 15px}dialog{bottom:2%}.stats small{font-size:12px}}
+</style>
+<div class="hero">
+<svg class="scene" viewBox="0 0 1440 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#4084c5"/><stop offset=".65" stop-color="#ffdfb9"/><stop offset="1" stop-color="#d8b98c"/></linearGradient>
+<linearGradient id="glass" x2="0" y2="1"><stop stop-color="#c8e4f2"/><stop offset=".5" stop-color="#547c9a"/><stop offset="1" stop-color="#243e5a"/></linearGradient>
+<linearGradient id="shade" x2="0" y2="1"><stop stop-color="#0c3976" stop-opacity="0"/><stop offset="1" stop-color="#04244c" stop-opacity=".55"/></linearGradient>
+<pattern id="windows" width="60" height="74" patternUnits="userSpaceOnUse"><rect width="60" height="74" fill="#c88969"/><path fill="#934e42" d="M0 0H60V5H0ZM0 52H60V57H0Z"/><rect x="6" y="7" width="47" height="47" fill="url(#glass)" stroke="#f9e1be" stroke-width="3"/><path d="M21 8V54M38 8V54M6 23H54" stroke="#e4e9ee" stroke-width="2"/></pattern>
+<g id="wing"><path fill="#a56550" d="M0 225L520 177V565H0Z"/><path fill="#f1d7b8" d="M0 214L527 165V180L0 235Z"/><rect y="240" width="510" height="315" fill="url(#windows)"/><path d="M0 308H500M0 455H500M0 530H500" stroke="#f8dbb9" stroke-width="7"/></g>
+<g id="tree"><path d="M0 50V-70M0-30L-38-65M0-14L41-67" stroke="#4b4034" stroke-width="9"/><g fill="#264d44"><circle cy="-99" r="55"/><circle cx="-39" cy="-77" r="48"/><circle cx="44" cy="-78" r="44"/></g><path fill="#587956" d="M-85-75Q-88-127-49-122Q-20-181 33-139Q76-140 81-83Q48-112 27-90Q-18-123-85-75"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H1440V660H0Z"/><circle cx="1130" cy="167" r="57" fill="#ffedbe" opacity=".78"/>
+<use href="#wing"/><use href="#wing" transform="translate(1440 0) scale(-1 1)"/>
+<path fill="#efe2cf" d="M460 570V165L720 90 980 165V570Z"/><path d="M437 170L720 82 1003 170" fill="none" stroke="#fdf1dc" stroke-width="16"/>
+<path d="M468 170L720 98 972 170Z" fill="#bd8163"/><rect x="490" y="194" width="460" height="362" fill="url(#glass)"/>
+<path stroke="#eadbc8" stroke-width="18" d="M506 191V556M577 191V556M648 191V556M720 191V556M792 191V556M863 191V556M934 191V556"/>
+<path stroke="#f8eddc" stroke-width="10" d="M450 184H990M450 554H990M425 570H1015M400 586H1040"/>
+<circle cx="720" cy="139" r="28" fill="#fffae8" stroke="#394c60" stroke-width="4"/><path d="M703 130L720 139 731 121" fill="none" stroke="#29465b" stroke-width="3"/>
+<path fill="#989d96" d="M0 574H1440V660H0Z"/><path fill="#d0c6b3" d="M400 588H1040L1280 660H160Z"/>
+<use href="#tree" transform="translate(286 531) scale(1.23)"/><use href="#tree" transform="translate(1165 531) scale(1.4)"/><use href="#tree" transform="translate(89 515) scale(2.15)"/><use href="#tree" transform="translate(1360 515) scale(2)"/>
+<path fill="url(#shade)" d="M0 0H1440V660H0Z"/>
+</svg>
+<header><div class="wrap"><div class="brand">北京交通大学图书馆助手<small>WYQ · LIBRARY GUIDE</small></div>
+<div class="line"><button data-question="自习室开放时间">开放时间</button><a href="#snapshot">使用 / 总数　<span id="headSeats">— / —</span></a><button data-question="">馆务检索　⌕</button></div>
+<b class="badge">独立项目 · 非官网</b></div></header>
+<div class="search"><div class="tabs"><b>搜索馆务指南</b><button aria-pressed="true">图书借还</button><button aria-pressed="false">开放时间</button><button aria-pressed="false">座位预约</button><button aria-pressed="false">办证服务</button><button aria-pressed="false">智能问答</button></div>
+<div class="inside"><form id="search"><input maxlength="200" aria-label="馆务关键词" placeholder="请输入关键词"><button>搜索</button></form>
+<div id="hint">使用说明　查找借期、续借与归还规则，提交前确认访问许可</div>
+<div class="links"><button data-question="借阅期限">借阅期限</button><button data-question="短借规则">短借规则</button><button data-question="续借流程">续借流程</button><button data-question="逾期费用">逾期费用</button></div></div></div>
+</div>
+<main class="wrap"><div class="quick"><button data-question="自习室开放时间"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 1 0 .1 0M16 8v9l6 3"/></svg>开放时间</button><button data-question="怎么借书"><svg viewBox="0 0 32 32"><path d="M16 9Q10 4 3 6V26Q10 24 16 28Q22 24 29 26V6Q22 4 16 9V28"/></svg>图书借还</button><button data-question="阅览范围"><svg viewBox="0 0 32 32"><path d="M4 5H10V27H4ZM12 3H18V27H12ZM20 7L25 6L30 26L25 27Z"/></svg>馆内阅览</button><button data-question="办证处开放时间"><svg viewBox="0 0 32 32"><path d="M3 6H29V26H3ZM11 11a3 3 0 1 0 .1 0M6 22Q11 15 16 22M19 13H25M19 18H25"/></svg>办证服务</button><button data-question="座位预约规则"><svg viewBox="0 0 32 32"><path d="M7 18V5Q16 1 25 5V18M5 18H27V23H5ZM8 23V29M24 23V29M3 13V18M29 13V18"/></svg>座位规则</button><button data-question="今日累计入馆人数"><svg viewBox="0 0 32 32"><path d="M3 28H29M5 24V15H10V24ZM14 24V5H19V24ZM23 24V10H28V24Z"/></svg>入馆统计</button><button data-question=""><svg viewBox="0 0 32 32"><path d="M4 4H13V13H4ZM19 4H28V13H19ZM4 19H13V28H4ZM19 19H28V28H19Z"/></svg>查看全部</button></div><div class="columns"><section id="snapshot">
+<div class="bar"><h2>官网首页快照</h2><a href="https://lib.bjtu.edu.cn/" target="_blank" rel="noreferrer">图书馆首页 ↗</a></div>
+<div class="stats"><div><small>当前使用 / 总座位数</small><strong id="seats">— / —</strong></div>
+<div><small>差值（总数减使用数）</small><strong id="diff">—</strong></div>
+<div><small>今日累计入馆人数</small><strong id="entries">—</strong></div></div>
+<div id="status" role="status">尚未读取官网</div>
+<small>统计范围、校区及统计时间未知，差值不保证可预约。威海实时数据未接入。</small>
+<small id="stamp"></small>
+<label><input id="permission" type="checkbox" required> 同意本次读取官网公开首页，官网可见网络地址。</label>
+<button class="primary" id="refresh">读取首页快照</button>
+</section><section><div class="bar"><h2>读者服务</h2><small>点击填入问题</small></div>
+<button class="row" data-question="哪些馆可以通借通还？">哪些馆可以通借通还？</button><button class="row" data-question="第一阅览室开放时间">第一阅览室开放时间</button><button class="row" data-question="座位暂离多久？">座位暂离多久？</button><button class="row" data-question="借书证丢失怎么办？">借书证丢失怎么办？</button><button class="row" data-question="威海校区主要面向哪些人？">威海校区主要面向哪些人？</button>
+</section></div>
+<section hidden id="all"><div class="bar"><h2>全部馆务主题</h2><small>常用查询示例</small></div></section>
+</main><footer><div class="wrap">WYQ · 知阅　独立项目，非北京交通大学图书馆官方网站。<br>布局参考 <a href="https://lib.bjtu.edu.cn/" target="_blank" rel="noreferrer">馆方首页 ↗</a>　服务调整以馆方最新公告为准。</div></footer>
+<button id="launch" aria-haspopup="dialog" aria-expanded="false" aria-controls="agent"><svg viewBox="0 0 30 30" fill="none" stroke="white" stroke-width="2"><rect x="3" y="7" width="24" height="18" rx="7"/><path d="M15 7V2M10 13V17M20 13V17M12 20H18"/></svg>知阅助手</button>
+<dialog id="agent" aria-labelledby="name"><div class="top line"><b id="name">知阅助手 · 独立项目</b><button id="close" aria-label="关闭">×</button></div><div class="inner">
+<nav aria-label="校区"><button data-id="main" aria-pressed="true">主校区</button><button data-id="east">东校区</button><button data-id="weihai">威海校区</button></nav>
+<form id="askForm"><textarea id="q" required maxlength="200" rows="3" aria-label="图书馆问题" placeholder="例如，普通图书可以续借多久？"></textarea>
+<div id="examples"></div>
+<label><input id="consent" type="checkbox" required> 同意本次访问官网公开页面。问题仅在本机处理，请勿输入姓名、学号或密码。官网可见网络地址和所查栏目。</label>
+<div class="actions"><small id="tip">点击示例填入问题</small><button class="primary" id="ask">查询官网 ↗</button></div></form>
+<article hidden aria-live="polite"><small id="tag"></small><p id="answer"></p><div id="context" hidden><b>完整核验摘要</b><p></p></div><small id="notice"></small><a id="source" target="_blank" rel="noreferrer"></a><small id="meta"></small></article>
+<details id="readerPanel"><summary>我的查询记录与收藏（本机可选）</summary>
+<label><input id="useMemory" type="checkbox">启用本机记忆（只保存馆务主题，不保存问题原文）</label>
+<div><button type="button" id="saveGuide" disabled>收藏本条</button> <button type="button" id="loadGuides">刷新列表</button>
+<button type="button" id="clearVisits">清空本标签页的记录</button> <button type="button" id="clearAll">清空本校区记录和收藏</button></div>
+<div id="readerState" aria-live="polite"></div></details>
+</div></dialog>
+<script>
+const $=s=>document.querySelector(s)
+const examples={main:['图书如何续借？','自习室开放时间','座位暂离多久？','还有空座吗？'],east:['东校区几点开门？','在哪里借书？','可以通借通还吗？'],weihai:['威海校区主要面向哪些人？','借还指南列出哪几个馆？']}
+let campus='main'
+let lastTopic=null
+function clearCurrentTopic(){lastTopic=null;$('#saveGuide').disabled=true}
+function selectCampus(button){
+ clearCurrentTopic(); $('#readerState').replaceChildren()
+ campus=button.dataset.id
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+ $('article').hidden=true
+ $('#q').value=''
+ $('#consent').checked=false
+ $('#examples').replaceChildren()
+ for(const text of examples[campus]){
+  const b=document.createElement('button')
+  b.type='button';b.textContent=text;b.onclick=()=>{$('#q').value=text;$('#q').focus()}
+  $('#examples').append(b)
+ }
+ $('#tip').textContent=campus==='weihai'?'威海仅核实服务范围':'点击示例填入问题'
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>selectCampus(b))
+selectCampus($('nav button'))
+const dialog=$('#agent')
+function openAgent(text){
+ if(text!==undefined){
+  const id=text.includes('威海')?'weihai':text.includes('东校区')?'east':'main'
+  selectCampus($('[data-id="'+id+'"]'))
+  $('#q').value=text
+ }
+ dialog.showModal()
+ $('#launch').setAttribute('aria-expanded','true')
+ $('#q').focus()
+}
+$('#launch').onclick=()=>openAgent()
+$('#close').onclick=()=>dialog.close()
+dialog.onclose=()=>{$('#launch').setAttribute('aria-expanded','false');$('#consent').checked=false}
+const topics=[['借阅期限','短借规则','续借流程','逾期费用'],['自习室开放时间','东校区几点开门','第一阅览室开放时间','办证处开放时间'],['座位签到','暂离多久','取消选座','座位违规'],['借书证挂失','离校手续','一卡通丢失','访问学者办证']]
+const tabs=document.querySelectorAll('.tabs button')
+let active=0
+tabs.forEach((button,i)=>button.onclick=()=>{
+ if(i===4)return openAgent($('#search input').value)
+ active=i
+ tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+ $('#hint').textContent='使用说明　'+['查找借期、续借与归还规则','了解各服务点开放时段','查找选座、暂离及签到规则','了解挂失和离校流程'][i]+'，提交前确认访问许可'
+ document.querySelectorAll('.links button').forEach((b,j)=>b.textContent=b.dataset.question=topics[i][j])
+})
+$('#search').onsubmit=e=>{e.preventDefault();openAgent($('#search input').value.trim()||topics[active][0])}
+document.querySelectorAll('[data-question]').forEach(b=>b.onclick=()=>openAgent(b.dataset.question))
+for(const text of topics.flat()){
+ const b=document.createElement('button')
+ b.className='row';b.textContent=text;b.onclick=()=>openAgent(text)
+ $('#all').append(b)
+}
+$('.quick button:last-child').onclick=()=>{$('#all').hidden=!$('#all').hidden;if(!$('#all').hidden)$('#all').scrollIntoView()}
+function metrics(d){
+ const ok=d.status==='ok'
+ $('#headSeats').textContent=$('#seats').textContent=ok?d.used+' / '+d.total:'— / —'
+ $('#entries').textContent=ok?(d.entries_today??'—'):'—'
+ $('#diff').textContent=ok?d.difference:'—'
+ $('#status').textContent=ok?'来源为图书馆首页，数据可能有延迟。':d.status==='loading'?'正在读取…':'未能查询到相关信息 · '+d.reason
+ $('#stamp').textContent=stamp(d)
+}
+function stamp(d){
+ return [d.reviewed_on&&'资料核验日 '+d.reviewed_on,d.fetched_at&&'抓取 '+d.fetched_at,d.checked_at&&(d.status==='ok'?'核验 ':'核验尝试 ')+d.checked_at].filter(Boolean).join(' · ')
+}
+function showResponse(data){
+ const model=data.mode==='model_extract'
+ const kind=model?'本地模型辅助摘录':data.mode==='retrieval'?'检索摘要':'官网统计'
+ $('#tag').textContent=data.status==='ok'?kind+' · '+data.keywords.join(' / '):data.reason
+ $('#answer').textContent=data.answer
+ $('#context').hidden=!model
+ $('#context p').textContent=model?Object.values(data.refs)[0]:''
+ $('#notice').textContent=data.model_notice||''
+ const link=$('#source')
+ link.hidden=!data.source_url
+ link.removeAttribute('href')
+ if(data.source_url){
+  link.href=data.source_url
+  link.textContent=(data.status==='ok'?'来源 · ':'尝试查询 · ')+data.title+' ↗'
+ }
+ $('#meta').textContent=stamp(data)||'无可核验来源'
+ const output=$('article')
+ output.hidden=false
+ output.scrollIntoView({block:'nearest'})
+}
+async function submitLookup(path,permission,fields){
+ const approval=$(permission)
+ if(!approval.reportValidity())return
+ approval.checked=false
+ const stats=path==='/api/metrics'
+ const controls=[...document.querySelectorAll('button:not(#close),textarea,input')]
+ for(const item of controls)item.disabled=true
+ if(stats)metrics({status:'loading'})
+ else{
+  $('article').hidden=true
+  $('#tip').textContent='正在核验官网资料…'
+ }
+ let data
+ try{
+  const response=await fetch(path,{
+   method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({...fields,consent:true}),signal:AbortSignal.timeout(35000)
+  })
+  data=await response.json()
+ }catch{
+  data={status:'unavailable',reason:'本地服务不可用或请求超时',answer:'未能查询到相关信息'}
+ }finally{
+  for(const item of controls)item.disabled=false
+  $('#tip').textContent='每次查询请重新勾选许可'
+ }
+ if(stats||'used' in data)metrics(data)
+ if(!stats){
+  showResponse(data)
+  clearCurrentTopic()
+  if(data.status==='ok' && data.topic && data.campus===campus){
+   lastTopic=data.topic
+   $('#saveGuide').disabled=!$('#useMemory').checked
+   if($('#useMemory').checked) await readerAction('visit',lastTopic)
+  }
+ }
+}
+$('#askForm').addEventListener('submit',event=>{
+ event.preventDefault()
+ submitLookup('/ask','#consent',{campus,question:$('#q').value})
+})
+$('#refresh').onclick=()=>submitLookup('/api/metrics','#permission',{})
+async function readerAction(action,topic){
+ const box=$('#readerState')
+ if(!$('#useMemory').checked){box.textContent='请先启用本机记忆。';return}
+ try{
+  const identity=(storage,key)=>{let v=storage.getItem(key);if(!v){v=crypto.randomUUID();storage.setItem(key,v)}return v}
+  const area=campus
+  const payload={consent:true,action,topic,campus:area,reader:identity(localStorage,'wyq-reader-v1'),tab:identity(sessionStorage,'wyq-tab-v1')}
+  const r=await fetch('/memory',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+  if(!r.ok)throw Error()
+  const data=await r.json()
+  if(campus!==area||!$('#useMemory').checked)return
+  box.replaceChildren()
+  const line=document.createElement('p')
+  line.textContent='最近：'+(data.recent.map(k=>data.topics[k]).join('、')||'暂无')+'。收藏：'+(data.saved.length?'':'暂无')
+  box.append(line)
+  for(const k of data.saved){
+   const btn=document.createElement('button')
+   btn.type='button';btn.textContent='移除：'+data.topics[k]
+   btn.onclick=()=>readerAction('forget',k);box.append(btn)
+  }
+ }catch{box.textContent='本机记忆不可用。'}
+}
+$('#useMemory').onchange=()=>{const enabled=$('#useMemory').checked;$('#saveGuide').disabled=!enabled||!lastTopic;if(enabled)readerAction('list');else $('#readerState').replaceChildren()}
+$('#saveGuide').onclick=()=>{if(lastTopic)readerAction('save',lastTopic)}
+$('#loadGuides').onclick=()=>readerAction('list')
+$('#clearVisits').onclick=()=>readerAction('clear')
+$('#clearAll').onclick=()=>{if($('#useMemory').checked && window.confirm('清空此校区的收藏及本标签页查询记录？'))readerAction('reset')}
+</script>
+</html>

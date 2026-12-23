@@ -1,0 +1,147 @@
+"""Local retrieval with an online evidence check before every answer."""
+from collections import Counter
+from hashlib import sha256
+from math import log, sqrt
+import json
+from pathlib import Path
+import re
+
+import official
+
+CAMPUSES = {"main": "主校区", "east": "东校区", "weihai": "威海校区"}
+GUIDES = json.loads(Path(__file__).with_name("guides.json").read_text(encoding="utf8"))
+ROWS = [(key, g["scope"], g["terms"], g["summary"]) for key, g in GUIDES.items()]
+# The topic dictionary is small. Index literal phrases by service area.
+SCOPE = {"all": set(CAMPUSES), "both": {"main", "east"}}
+COLLECTIONS = {
+    campus: {key: phrases.split("|") for key, area, phrases, _ in ROWS
+             if campus in SCOPE.get(area, {area})}
+    for campus in CAMPUSES
+}
+
+
+def pairs(text):
+    return Counter(text[pos:pos + 2] for pos in range(len(text) - 1))
+
+
+# Sparse TF-IDF vectors of the release summaries, built entirely in memory.
+WORDS = {key: pairs(guide["summary"]) for key, guide in GUIDES.items()}
+FREQUENCY = Counter(term for counts in WORDS.values() for term in counts)
+IDF = {term: 1 + log((1 + len(WORDS)) / (1 + freq)) for term, freq in FREQUENCY.items()}
+
+
+def normalized(counts):
+    vector = {term: count * IDF[term] for term, count in counts.items() if term in IDF}
+    length = sqrt(sum(value ** 2 for value in vector.values()))
+    return {term: value / length for term, value in vector.items()} if length else {}
+
+
+VECTORS = {key: normalized(counts) for key, counts in WORDS.items()}
+
+
+def choose_topic(question, candidates):
+    """Limit retrieval to matched phrases, then resolve ties by cosine similarity."""
+    longest = max(map(len, candidates.values()))
+    tied = [key for key, phrase in candidates.items() if len(phrase) == longest]
+    if len(tied) == 1:
+        return tied[0]
+    query = normalized(pairs(question))
+    scores = {key: sum(weight * VECTORS[key].get(term, 0) for term, weight in query.items())
+              for key in tied}
+    best = max(scores.values())
+    winners = [key for key in tied if scores[key] == best]
+    return winners[0] if len(winners) == 1 else None
+
+
+def matches(body, guide):
+    """Match a reviewed passage without distributing its text."""
+    n = guide["length"]
+    return any(sha256(body[i:i+n].encode()).hexdigest() == guide["sha256"]
+               for i in range(len(body) - n + 1))
+
+
+def source(key):
+    title, uid = official.PAGES[key[0]]
+    return dict(title=title, url=official.BASE + uid, checked=GUIDES[key]["reviewed_on"])
+
+
+def missing(reason, status="no_result", **fields):
+    result = dict(status=status, answer=official.MISSING, reason=reason, source_url=None,
+                  fetched_at=None, checked_at=official.now(), refs={}, keywords=[])
+    result.update(fields)
+    return result
+
+
+def answer(question, campus, semantic=None):
+    q = re.sub(r"\s+", "", question)
+    if re.search(r"密码|验证码|身份证|学号|手机号|账号|@|\d{6}|https?://|我的借阅记录", q, re.I):
+        return missing("请移除身份信息，只询问公共服务规则。")
+    if re.search(r"第四|第4|雄安|唐山|南馆|北馆|西校区|南校区|北校区|沙河|虚构|测试馆", q):
+        return missing("借还指南仅列主校区、东校区和威海校区。")
+    named = [c for c, alias in (("main", "主校区|主区馆|主馆"), ("east", "东校区|东区|东馆"),
+                                ("weihai", "威海")) if re.search(alias, q)]
+    if (named and campus not in named) or (len(named) > 1 and (
+            "weihai" in named or not re.search("通借|通还|跨馆|跨校区", q))):
+        return missing("请切换到问题对应的校区。")
+    if re.search("空座|余座|剩座|空位|有座|差值|空余|入馆人|累计入馆|入馆量|入馆多少|可用座|有位置|有位子|座位数|多少个?座位|座位(占用|使用|情况|统计|总|还剩)|使用座位|实时座位|剩余座位|在用座位|^座位[？?]?$", q) and not re.search(
+            "暂离|签到|监督|回签|违规|取消|规则|座位优先|占座|如何预约|怎么预约", q):
+        if campus == "weihai" or named:
+            return missing("威海未接入实时数据，首页统计范围未知，无法分校区查询。",
+                           source_url=official.HOME, title="图书馆首页")
+        data = official.snapshot()
+        if "入馆" in q and data["status"] == "ok" and data["entries_today"] is None:
+            return missing("未读取到累计入馆人数。", source_url=official.HOME,
+                           title="图书馆首页", fetched_at=data["fetched_at"])
+        return dict(data, keywords=["首页统计"], refs={})
+    if re.search("在馆人数|放假|假期|寒假|暑假|节假日|国庆|春节|实时|今天|明天|临时闭馆|研讨|食堂|打印|停车|咖啡|无线网|校外|访客", q):
+        return missing("没有匹配的专项公告或服务指南。")
+    if re.search("自习室|阅览室|办证处|特藏|查新|短借", q) and campus == "east":
+        return missing("东校区仅核实分馆开放时段，未核实该服务点。")
+    if "自习室" in q and not re.search("几点|开|闭|关|在哪|位置|楼|层|时间|期末|时段|多久|暂离|签到|违规", q):
+        return missing("没有匹配的自习室服务细则。")
+    hits = {}
+    for key, phrases in COLLECTIONS[campus].items():
+        phrase = max((word for word in phrases if word in q), key=len, default=None)
+        if phrase:
+            hits[key] = phrase
+    method = "phrase_tfidf"
+    if not hits and semantic is not None:
+        key = semantic.propose(q, campus)
+        if key in COLLECTIONS[campus]:
+            hits = {key: COLLECTIONS[campus][key][0]}
+            method = "local_bge"
+    if not hits:
+        return missing("当前校区的已核验资料未覆盖该问题。")
+    # Do not let a generic borrowing rule override a more specific service.
+    if "B02" in hits:
+        hits = {"B02": hits["B02"]}
+    if "H01" in hits and any(k.startswith("H") and k != "H01" for k in hits):
+        hits.pop("H01")
+    if any(k.startswith("S") for k in hits):
+        hits = {k: v for k, v in hits.items() if k.startswith("S")}
+    if "续借" in q and "B13" in hits:
+        hits = {k: v for k, v in hits.items() if k in ("B13", "B14", "B21")}
+    if re.search("短借|短期外借|短期借阅", q):
+        hits = {k: v for k, v in hits.items() if k.startswith("R")}
+        if re.search("罚|逾期|超期", q) and campus == "main":
+            hits = {"R03": "短借逾期"}
+    if not hits:
+        return missing("未找到该校区的细则。")
+    keywords = sorted(set(hits.values()))
+    key = choose_topic(q, hits)
+    if key is None:
+        return missing("有多个同等匹配的主题，请一次只问一项服务。")
+    src = source(key)
+    info = dict(retrieval=method, topic=key, source_url=src["url"], title=src["title"], keywords=keywords, campus=campus,
+                reviewed_on=src["checked"])
+    try:
+        page = official.read(src["url"])
+        info["fetched_at"] = official.now()
+        body = official.section(page, key[0])
+    except (OSError, ValueError, KeyError, TypeError, EOFError, official.HTTPException, RecursionError):
+        return missing("官网读取失败或栏目无法确认。", "unavailable", **info)
+    guide = GUIDES[key]
+    if guide["url"] != src["url"] or not matches(body, guide):
+        return missing("官网依据发生变化，待重新核验。", **info)
+    summary = guide["summary"]
+    return dict(status="ok", mode="retrieval", answer=summary, refs={key: summary}, checked_at=official.now(), **info)
