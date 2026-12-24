@@ -124,6 +124,7 @@ article p{margin:7px 0}
 <nav aria-label="校区"><button data-id="main" aria-pressed="true">主校区</button><button data-id="east">东校区</button><button data-id="weihai">威海校区</button><button data-id="tangshan">唐山研究院</button><button data-id="xiongan">雄安建设</button></nav>
 <form id="askForm"><textarea id="q" required maxlength="200" rows="3" aria-label="图书馆问题" placeholder="例如，普通图书可以续借多久？"></textarea>
 <div id="examples"></div>
+<div id="accessTools" aria-label="公开查询与个人业务"><small>公开核验与个人服务（个人资料只在官网办理）</small><div><button type="button" data-tool="实时公开信息">公开信息实时查询</button><button type="button" data-tool="实时开放时间">开放时间核验</button><button type="button" data-tool="公开余座查询">公开余座查询</button><button type="button" data-tool="个人借阅">个人借阅入口</button><button type="button" data-tool="个人预约">个人预约入口</button></div></div>
 <label><input id="consent" type="checkbox" required> 同意本次访问官网公开页面。问题仅在本机处理，请勿输入姓名、学号或密码。官网可见网络地址和所查栏目。</label>
 <div class="actions"><small id="tip">点击示例填入问题</small><button class="primary" id="ask">查询官网 ↗</button></div></form>
 <article hidden aria-live="polite"><small id="tag"></small><p id="answer"></p><div id="context" hidden><b>完整核验摘要</b><p></p></div><small id="notice"></small><a id="source" target="_blank" rel="noreferrer"></a><small id="meta"></small></article>
@@ -155,6 +156,7 @@ function selectCampus(button){
  $('#tip').textContent=['weihai','tangshan','xiongan'].includes(campus)?'公开资料摘要，非实时服务':'点击示例填入问题'
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>selectCampus(b))
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{$('#q').value=b.dataset.tool;$('#q').focus()})
 selectCampus($('nav button'))
 const dialog=$('#agent')
 function openAgent(text){
@@ -201,7 +203,7 @@ function stamp(d){
 }
 function showResponse(data){
  const model=data.mode==='model_extract'
- const kind=model?'本地模型辅助摘录':data.mode==='retrieval'?'检索摘要':data.mode==='published_guide'?'已发布资料 · 非实时':'官网统计'
+ const kind=model?'本地模型辅助摘录':data.mode==='retrieval'?'检索摘要':data.mode==='published_guide'?'已发布资料 · 非实时':data.mode==='public_page'?'公开页面查询':'官网统计'
  $('#tag').textContent=data.status==='ok'?kind+' · '+data.keywords.join(' / '):data.reason
  $('#answer').textContent=data.answer
  $('#context').hidden=!model
@@ -212,7 +214,7 @@ function showResponse(data){
  link.removeAttribute('href')
  if(data.source_url){
   link.href=data.source_url
-  link.textContent=(data.status==='ok'?'来源 · ':'尝试查询 · ')+data.title+' ↗'
+  link.textContent=(data.mode==='reader_handoff'?'前往官网 · ':data.status==='ok'?'来源 · ':'尝试查询 · ')+data.title+' ↗'
  }
  $('#meta').textContent=stamp(data)||'无可核验来源'
  const output=$('article')

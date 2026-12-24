@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 
 import official
+import campus_access
 
 CAMPUSES = {"main": "主校区", "east": "东校区", "weihai": "威海校区", "tangshan": "唐山研究院", "xiongan": "雄安建设信息"}
 GUIDES = json.loads(Path(__file__).with_name("guides.json").read_text(encoding="utf8"))
@@ -77,7 +78,7 @@ def missing(reason, status="no_result", **fields):
 
 def answer(question, campus, semantic=None):
     q = re.sub(r"\s+", "", question)
-    if re.search(r"密码|验证码|身份证|学号|手机号|账号|@|\d{6}|https?://|我的借阅记录", q, re.I):
+    if re.search(r"密码|验证码|身份证|学号|手机号|账号|@|\d{6}|https?://", q, re.I):
         return missing("请移除身份信息，只询问公共服务规则。")
     if re.search(r"第四|第4|南馆|北馆|西校区|南校区|北校区|沙河|虚构|测试馆", q):
         return missing("借还指南仅列主校区、东校区和威海校区。")
@@ -86,6 +87,16 @@ def answer(question, campus, semantic=None):
     if (named and campus not in named) or (len(named) > 1 and (
             set(named) - {"main", "east"} or not re.search("通借|通还|跨馆|跨校区", q))):
         return missing("请切换到问题对应的校区。")
+    if re.search("个人借阅|个人预约|我的借阅|我的预约|我的欠费|我借了|我借的书|我预约的|我是否预约|查询本人|本人借阅|本人预约",q):
+        return campus_access.reader_access(campus, bool(re.search("预约|座位|研讨",q)))
+    if re.search("公开余座查询|公开座位查询|实时余座查询|实时座位查询",q):
+        return campus_access.public_lookup(campus,"seats")
+    if re.search("实时公开信息|实时公开馆务|实时开放时间|公开开放时间|公开馆务查询",q):
+        if campus in ("main","east"):
+            result=answer("自习室开放时间" if campus=="main" else "几点开门",campus,semantic)
+            result["evidence_notice"]="本次核验官网公布的常规时间；不是当前开门状态。主校区不同区域时段可能不同，以公告为准。"
+            return result
+        return campus_access.public_lookup(campus,"overview" if re.search("公开信息|公开馆务",q) else "hours")
     if campus in ("weihai", "tangshan", "xiongan"):
         if re.search("实时|当前余|余座|空座|空位|入馆人|现在|今天|明天|剩余座|借期|续借|逾期|罚款|借几天|通借|通还|跨馆|跨校区|预约成功|借阅记录", q):
             return missing("该校区没有已核实的实时数据、个人业务或相应最新细则。", source_url=GUIDES[{"weihai":"W16", "tangshan":"T05", "xiongan":"X01"}[campus]]["url"], title="该校区公开入口或通知")
